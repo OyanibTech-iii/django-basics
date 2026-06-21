@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Binisaya — A modern Django starter project with a beautiful, interactive landing page.">
+    <title>Binisaya — Django Basics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Animated background canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon"><i class="ph-duotone ph-terminal-window"></i></span>
+                <span class="logo-text">Binisaya</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#tech" class="nav-link">Tech Stack</a></li>
+                <li><a href="#getting-started" class="nav-link">Get Started</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Django 6.0 · Python · Modern Web
+            </div>
+            <h1 class="hero-title">
+                Build <span class="gradient-text">Beautiful</span> Web Apps
+                <br>with Django
+            </h1>
+            <p class="hero-subtitle">
+                A sleek, modern starter project powered by Django 6.0. 
+                Get up and running with a stunning frontend, robust backend, 
+                and best-practice project structure.
+            </p>
+            <div class="hero-actions">
+                <a href="#getting-started" class="btn btn-primary" id="btn-get-started">
+                    <span>Get Started</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#features" class="btn btn-secondary" id="btn-learn-more">
+                    <span>Learn More</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="6">0</span>
+                    <span class="stat-label">Django Version</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="100" data-suffix="%">0%</span>
+                    <span class="stat-label">Responsive</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="0" data-suffix=" Config">0 Config</span>
+                    <span class="stat-label">Database Setup</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-glow"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Everything You Need to <span class="gradient-text">Get Started</span></h2>
+                <p class="section-subtitle">A batteries-included Django starter with modern tooling and beautiful defaults.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Django 6.0</h3>
+                    <p class="feature-desc">Built on the latest Django with all modern features, security patches, and performance improvements.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Responsive Design</h3>
+                    <p class="feature-desc">Pixel-perfect on every device. From ultra-wide monitors to pocket-sized phones — it just works.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Secure by Default</h3>
+                    <p class="feature-desc">CSRF protection, XSS prevention, SQL injection guards, and password validation built right in.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Admin Panel</h3>
+                    <p class="feature-desc">Django's powerful admin interface ready to go at <code>/admin/</code>. Manage your data with zero extra code.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Clean Architecture</h3>
+                    <p class="feature-desc">Well-organized project structure with separated concerns. Templates, static files, and views — all in place.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-desc">SQLite for instant setup. No database server required. Just run migrations and you're live in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-section" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tech Stack</span>
+                <h2 class="section-title">Powered by <span class="gradient-text">Modern Tools</span></h2>
+                <p class="section-subtitle">A carefully curated stack for rapid development and beautiful results.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-file-py"></i></div>
+                    <h3>Python</h3>
+                    <p>The language that powers the backend</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-frame-corners"></i></div>
+                    <h3>Django 6.0</h3>
+                    <p>The web framework for perfectionists</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-file-html"></i></div>
+                    <h3>HTML5</h3>
+                    <p>Semantic, accessible markup</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-file-css"></i></div>
+                    <h3>CSS3</h3>
+                    <p>Modern styling with animations</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-file-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Interactive, dynamic frontend</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo"><i class="ph-duotone ph-database"></i></div>
+                    <h3>SQLite</h3>
+                    <p>Zero-config embedded database</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started Section -->
+    <section class="getting-started" id="getting-started">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Quick Start</span>
+                <h2 class="section-title">Up and Running in <span class="gradient-text">5 Minutes</span></h2>
+                <p class="section-subtitle">Follow these simple steps to get your development environment ready.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Clone & Setup</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                                <span class="code-title">Terminal</span>
+                            </div>
+                            <pre><code>git clone https://github.com/OyanibTech-iii/django-basics.git
+cd Binisaya
+python -m venv venv
+venv\Scripts\activate</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Install & Migrate</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                                <span class="code-title">Terminal</span>
+                            </div>
+                            <pre><code>pip install django
+python manage.py migrate</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Launch</h3>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-dot red"></span>
+                                <span class="code-dot yellow"></span>
+                                <span class="code-dot green"></span>
+                                <span class="code-title">Terminal</span>
+                            </div>
+                            <pre><code>python manage.py runserver</code></pre>
+                        </div>
+                        <p class="step-note">Open <strong>http://127.0.0.1:8000</strong> in your browser <i class="ph-bold ph-rocket-launch"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon"><i class="ph-duotone ph-terminal-window"></i></span>
+                    <span class="logo-text">Binisaya</span>
+                </div>
+                <p class="footer-text">Built with <i class="ph-fill ph-heart footer-heart"></i> using Django 6.0 &amp; Python</p>
+                <div class="footer-links">
+                    <a href="https://github.com/OyanibTech-iii/django-basics" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://docs.djangoproject.com/en/6.0/" class="footer-link" target="_blank" rel="noopener noreferrer">Django Docs</a>
+                    <a href="/admin/" class="footer-link">Admin Panel</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Binisaya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
