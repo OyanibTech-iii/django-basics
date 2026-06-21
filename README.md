@@ -1,5 +1,13 @@
 # MyProject — Django Basics
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.0-092E20?style=for-the-badge&logo=django&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
 A modern Django 6.0 starter project with a beautiful, interactive frontend landing page.
 
 ---
@@ -52,7 +60,15 @@ myproject/
 │   ├── wsgi.py                # WSGI entry point
 │   ├── asgi.py                # ASGI entry point
 │   ├── templates/             # HTML templates
-│   │   └── index.html         # Landing page template
+│   │   ├── base.html          # Base layout template
+│   │   ├── index.html         # Landing page (extends base)
+│   │   └── partials/          # Reusable section partials
+│   │       ├── _navbar.html
+│   │       ├── _hero.html
+│   │       ├── _features.html
+│   │       ├── _tech_stack.html
+│   │       ├── _getting_started.html
+│   │       └── _footer.html
 │   └── static/                # Static assets
 │       ├── css/
 │       │   └── style.css      # Styles
